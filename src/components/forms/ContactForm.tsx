@@ -91,22 +91,21 @@ export function ContactForm() {
       const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
       const referrer = typeof document !== 'undefined' ? document.referrer : '';
 
-      const response = await fetch("https://formsubmit.co/ajax/enquiries@optimumacademy.edu.au", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          ...formData,
-          ...tracking,
-          _subject: "New Website Enquiry – Optimum Academy",
-          _template: "table",
-          _captcha: "false",
-          page_url: pageUrl,
-          referrer_url: referrer
-        })
-      });
+      const response = await fetch("https://formspree.io/f/mrpkynaq", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  },
+  body: JSON.stringify({
+    ...formData,
+    ...tracking,
+    _subject: "New Website Enquiry - Optimum Academy",
+    _replyto: formData.email,
+    page_url: pageUrl,
+    referrer_url: referrer
+  })
+});
 
       if (response.ok) {
         setStatus('success');
