@@ -448,14 +448,18 @@ export function InternationalApplicationForm({ initialCourseSlug, course }: Form
         _honey: formData._honey
       };
 
-      const response = await fetch('https://formsubmit.co/ajax/enquiries@optimumacademy.com.au', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
+      const response = await fetch('https://formspree.io/f/mrpkynaq', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json'
+  },
+  body: JSON.stringify({
+    ...payload,
+    _subject: `New International Student Application - ${formData.courseCode} - ${formData.firstName} ${formData.lastName}`,
+    _replyto: formData.email
+  })
+});
 
       if (response.ok) {
         setStatus('success');
